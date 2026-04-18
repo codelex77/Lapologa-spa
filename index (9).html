@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lapologa Beauty Spa — Relax. Rejuvenate. Revive.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a96e;
+    --gold-light: #e8d5b0;
+    --gold-dark: #8b6914;
+    --cream: #faf6ef;
+    --dark: #1a1410;
+    --brown: #4a3420;
+    --text: #3a2e20;
+    --text-light: #7a6a55;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Josefin Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(250,246,239,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,169,110,0.2);
+    transition: box-shadow 0.3s;
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 600; letter-spacing: 0.12em;
+    color: var(--brown); text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--text-light); text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold-dark); }
+  .nav-cta {
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    background: var(--gold); color: #fff; border: none;
+    padding: 0.7rem 1.8rem; cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+    font-family: 'Josefin Sans', sans-serif;
+  }
+  .nav-cta:hover { background: var(--gold-dark); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 80px; overflow: hidden;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6rem 4rem 6rem 6rem;
+    position: relative;
+  }
+  .hero-left::before {
+    content: '';
+    position: absolute; top: 10%; left: -5%;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(201,169,110,0.12) 0%, transparent 70%);
+    border-radius: 50%; pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-size: 0.65rem; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; width: 40px; height: 1px; background: var(--gold);
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 6vw, 6rem); font-weight: 300; line-height: 1.05;
+    color: var(--brown); margin-bottom: 1.5rem;
+  }
+  .hero-title em { font-style: italic; color: var(--gold); }
+  .hero-sub {
+    font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--text-light); line-height: 2; margin-bottom: 3rem; max-width: 380px;
+  }
+  .hero-actions { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--brown); color: var(--gold-light);
+    padding: 1rem 2.5rem; font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    border: none; cursor: pointer; text-decoration: none;
+    display: inline-block;
+    transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+    box-shadow: 0 4px 20px rgba(74,52,32,0.2);
+  }
+  .btn-primary:hover {
+    background: var(--gold-dark); transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(74,52,32,0.3);
+  }
+  .btn-outline {
+    color: var(--text-light); font-size: 0.7rem; letter-spacing: 0.15em;
+    text-transform: uppercase; text-decoration: none;
+    display: flex; align-items: center; gap: 0.7rem;
+    transition: color 0.3s;
+  }
+  .btn-outline:hover { color: var(--gold-dark); }
+  .btn-outline::after { content: '→'; font-size: 1rem; }
+
+  .hero-right {
+    position: relative; overflow: hidden;
+    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+    gap: 4px;
+  }
+  .hero-img {
+    overflow: hidden; position: relative;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  }
+  .hero-img:nth-child(1) { grid-row: 1 / 3; }
+  .hero-img img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.8s ease; display: block;
+  }
+  .hero-img:hover img { transform: scale(1.04); }
+  .hero-img-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 60%, rgba(26,20,16,0.3));
+  }
+
+  /* ── TAGLINE STRIP ── */
+  .tagline-strip {
+    background: var(--brown); color: var(--gold-light);
+    padding: 1.2rem; text-align: center; overflow: hidden;
+    position: relative;
+  }
+  .tagline-scroll {
+    display: flex; gap: 4rem; align-items: center;
+    animation: scrollTag 20s linear infinite; width: max-content;
+  }
+  .tagline-item {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.1rem;
+    font-style: italic; font-weight: 300; white-space: nowrap;
+    display: flex; align-items: center; gap: 2rem;
+  }
+  .tagline-item::after { content: '✦'; font-size: 0.7rem; color: var(--gold); }
+  @keyframes scrollTag {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ── INTRO ── */
+  .intro {
+    padding: 8rem 6rem; display: grid; grid-template-columns: 1fr 1fr; gap: 8rem;
+    align-items: center;
+  }
+  .intro-text h2 {
+    font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem,4vw,4rem);
+    font-weight: 300; line-height: 1.2; color: var(--brown); margin-bottom: 2rem;
+  }
+  .intro-text h2 em { font-style: italic; color: var(--gold); }
+  .intro-text p {
+    font-size: 0.8rem; line-height: 2.2; color: var(--text-light);
+    letter-spacing: 0.05em; margin-bottom: 1.5rem;
+  }
+  .intro-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 3rem;
+  }
+  .stat { border-left: 2px solid var(--gold); padding-left: 1.5rem; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; font-weight: 300;
+    color: var(--brown); line-height: 1;
+  }
+  .stat-label { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-light); margin-top: 0.4rem; }
+  .intro-visual {
+    position: relative; aspect-ratio: 3/4;
+    background: linear-gradient(135deg, var(--gold-light) 0%, #e8c98a 100%);
+    overflow: hidden;
+  }
+  .intro-visual::before {
+    content: '';
+    position: absolute; top: -20px; left: -20px; right: 20px; bottom: 20px;
+    border: 1px solid var(--gold); z-index: 0; pointer-events: none;
+  }
+  .intro-visual img { width: 100%; height: 100%; object-fit: cover; position: relative; z-index: 1; }
+
+  /* ── SERVICES ── */
+  .services { padding: 8rem 6rem; background: var(--dark); }
+  .section-header { text-align: center; margin-bottom: 5rem; }
+  .section-eyebrow {
+    font-size: 0.65rem; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.2rem; display: block;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem,4vw,4rem);
+    font-weight: 300; color: var(--gold-light); line-height: 1.2;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+  }
+  .service-card {
+    padding: 3rem 2.5rem; border: 1px solid rgba(201,169,110,0.1);
+    background: rgba(255,255,255,0.02);
+    transition: background 0.4s, border-color 0.4s, transform 0.3s;
+    position: relative; overflow: hidden; cursor: pointer;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+    background: var(--gold); transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-card:hover {
+    background: rgba(201,169,110,0.06); border-color: rgba(201,169,110,0.25);
+    transform: translateY(-4px);
+  }
+  .service-icon {
+    font-size: 1.8rem; margin-bottom: 1.5rem; display: block;
+    filter: saturate(0) brightness(2); transition: filter 0.3s;
+  }
+  .service-card:hover .service-icon { filter: none; }
+  .service-name {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 400;
+    color: var(--gold-light); margin-bottom: 0.8rem;
+  }
+  .service-desc {
+    font-size: 0.72rem; line-height: 2; color: rgba(232,213,176,0.55); margin-bottom: 2rem;
+  }
+  .service-price {
+    display: flex; align-items: baseline; gap: 0.4rem;
+  }
+  .price-from { font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); }
+  .price-amount {
+    font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 300; color: var(--gold);
+  }
+  .price-currency { font-size: 0.75rem; color: var(--gold); align-self: flex-start; margin-top: 0.5rem; }
+
+  /* ── PRICING TABLE ── */
+  .pricing { padding: 8rem 6rem; }
+  .pricing-table {
+    max-width: 900px; margin: 0 auto;
+    border: 1px solid rgba(201,169,110,0.2);
+    overflow: hidden;
+  }
+  .pricing-category {
+    background: var(--brown); color: var(--gold-light);
+    padding: 1rem 2rem;
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    font-family: 'Josefin Sans', sans-serif;
+    display: flex; justify-content: space-between;
+  }
+  .pricing-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 2rem; border-bottom: 1px solid rgba(201,169,110,0.08);
+    transition: background 0.2s;
+  }
+  .pricing-row:last-child { border-bottom: none; }
+  .pricing-row:hover { background: rgba(201,169,110,0.04); }
+  .pricing-name {
+    font-size: 0.82rem; color: var(--text); letter-spacing: 0.05em;
+  }
+  .pricing-amount {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.4rem;
+    font-weight: 400; color: var(--gold-dark);
+  }
+
+  /* ── HOW IT WORKS ── */
+  .how { padding: 8rem 6rem; background: var(--brown); color: var(--gold-light); }
+  .how .section-title { color: var(--gold-light); }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3rem; margin-top: 5rem; position: relative; }
+  .steps::before {
+    content: '';
+    position: absolute; top: 2rem; left: 10%; right: 10%; height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+  .step { text-align: center; position: relative; }
+  .step-num {
+    width: 4rem; height: 4rem; border-radius: 50%;
+    border: 1px solid var(--gold); display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 2rem;
+    font-family: 'Cormorant Garamond', serif; font-size: 1.3rem;
+    color: var(--gold); background: var(--brown);
+    position: relative; z-index: 1;
+  }
+  .step-title {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.3rem;
+    color: var(--gold-light); margin-bottom: 1rem;
+  }
+  .step-desc { font-size: 0.72rem; line-height: 2; color: rgba(232,213,176,0.6); }
+
+  /* ── CONTACT ── */
+  .contact { padding: 8rem 6rem; display: grid; grid-template-columns: 1fr 1fr; gap: 8rem; align-items: start; }
+  .contact-info h2 {
+    font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem,4vw,4rem);
+    font-weight: 300; color: var(--brown); line-height: 1.2; margin-bottom: 2rem;
+  }
+  .contact-info h2 em { font-style: italic; color: var(--gold); }
+  .contact-info p { font-size: 0.78rem; line-height: 2.2; color: var(--text-light); margin-bottom: 3rem; }
+  .contact-details { display: flex; flex-direction: column; gap: 1.5rem; }
+  .contact-item { display: flex; gap: 1.2rem; align-items: flex-start; }
+  .contact-icon { font-size: 1.2rem; margin-top: 0.1rem; flex-shrink: 0; }
+  .contact-text { font-size: 0.75rem; line-height: 1.8; color: var(--text-light); }
+  .contact-text strong { display: block; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-dark); margin-bottom: 0.3rem; }
+  .whatsapp-btn {
+    display: inline-flex; align-items: center; gap: 0.8rem;
+    background: #25d366; color: #fff;
+    padding: 1rem 2rem; font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+    text-decoration: none; margin-top: 2rem;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .whatsapp-btn:hover { background: #128c7e; transform: translateY(-2px); }
+
+  /* ── BOOKING FORM ── */
+  .booking-form { background: var(--dark); padding: 3rem; }
+  .form-title {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 300;
+    color: var(--gold-light); margin-bottom: 0.5rem;
+  }
+  .form-sub { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 2.5rem; }
+  .form-group { margin-bottom: 1.5rem; }
+  .form-group label {
+    display: block; font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(232,213,176,0.5); margin-bottom: 0.6rem;
+  }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,169,110,0.15); color: var(--gold-light);
+    padding: 0.9rem 1rem; font-family: 'Josefin Sans', sans-serif; font-size: 0.8rem;
+    outline: none; transition: border-color 0.3s;
+    appearance: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--gold);
+  }
+  .form-group select option { background: var(--dark); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-submit {
+    width: 100%; background: var(--gold); color: var(--dark);
+    border: none; padding: 1.1rem; cursor: pointer;
+    font-family: 'Josefin Sans', sans-serif; font-size: 0.72rem;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .form-submit:hover { background: var(--gold-dark); color: #fff; transform: translateY(-2px); }
+  .form-note { font-size: 0.62rem; color: rgba(232,213,176,0.35); text-align: center; margin-top: 1rem; letter-spacing: 0.1em; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark); border-top: 1px solid rgba(201,169,110,0.1);
+    padding: 4rem 6rem 2rem; text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 300;
+    color: var(--gold-light); letter-spacing: 0.15em; margin-bottom: 0.5rem;
+  }
+  .footer-tagline { font-size: 0.62rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 3rem; }
+  .footer-links { display: flex; justify-content: center; gap: 3rem; margin-bottom: 3rem; flex-wrap: wrap; }
+  .footer-links a {
+    font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(232,213,176,0.4); text-decoration: none; transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-copy { font-size: 0.62rem; color: rgba(232,213,176,0.25); letter-spacing: 0.1em; }
+  .footer-copy span { color: var(--gold); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { opacity: 0; animation: fadeUp 0.9s forwards; }
+  .delay-1 { animation-delay: 0.2s; }
+  .delay-2 { animation-delay: 0.4s; }
+  .delay-3 { animation-delay: 0.6s; }
+  .delay-4 { animation-delay: 0.8s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 5rem 2rem 3rem; }
+    .hero-right { height: 60vw; }
+    .intro, .contact { grid-template-columns: 1fr; gap: 3rem; padding: 4rem 2rem; }
+    .services { padding: 5rem 2rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .pricing { padding: 5rem 2rem; }
+    .how { padding: 5rem 2rem; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .steps::before { display: none; }
+    footer { padding: 3rem 2rem 1.5rem; }
+    .footer-links { gap: 1.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">LAPOLOGA <span>✦</span> BEAUTY SPA</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Book Now</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <span class="hero-eyebrow fade-up">Mobile Massage Therapy · Botswana</span>
+    <h1 class="hero-title fade-up delay-1">
+      We bring<br><em>the spa</em><br>to you.
+    </h1>
+    <p class="hero-sub fade-up delay-2">
+      Relax. Rejuvenate. Revive.<br>
+      Professional massage therapy delivered to your home, office, or event — anywhere in Botswana.
+    </p>
+    <div class="hero-actions fade-up delay-3">
+      <a href="#contact" class="btn-primary">Book a Session</a>
+      <a href="#services" class="btn-outline">Our Services</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=600&q=80" alt="Massage therapy">
+      <div class="hero-img-overlay"></div>
+    </div>
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=400&q=80" alt="Facial treatment">
+      <div class="hero-img-overlay"></div>
+    </div>
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=400&q=80" alt="Hot stone massage">
+      <div class="hero-img-overlay"></div>
+    </div>
+  </div>
+</section>
+
+<!-- TAGLINE STRIP -->
+<div class="tagline-strip" aria-hidden="true">
+  <div class="tagline-scroll">
+    <span class="tagline-item">Relax. Rejuvenate. Revive.</span>
+    <span class="tagline-item">Mobile Massage Therapy</span>
+    <span class="tagline-item">We Come To You</span>
+    <span class="tagline-item">Lapologa Beauty Spa</span>
+    <span class="tagline-item">Relax. Rejuvenate. Revive.</span>
+    <span class="tagline-item">Mobile Massage Therapy</span>
+    <span class="tagline-item">We Come To You</span>
+    <span class="tagline-item">Lapologa Beauty Spa</span>
+  </div>
+</div>
+
+<!-- INTRO -->
+<section class="intro">
+  <div class="intro-text">
+    <h2>The luxury of<br>a spa, <em>without<br>leaving home.</em></h2>
+    <p>At Lapologa Beauty Spa, we believe that true relaxation starts the moment you stop moving. That's why we bring certified, professional massage therapists directly to your door — so you can unwind completely, on your own terms, in your own space.</p>
+    <p>Whether it's a solo self-care session, a couples treatment, a bridal shower, or a corporate wellness event, we tailor every experience to your needs.</p>
+    <div class="intro-stats">
+      <div class="stat">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Mobile & Convenient</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">6+</div>
+        <div class="stat-label">Massage Modalities</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">BWP</div>
+        <div class="stat-label">Affordable Local Pricing</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">★★★★★</div>
+        <div class="stat-label">Client Satisfaction</div>
+      </div>
+    </div>
+  </div>
+  <div class="intro-visual">
+    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80" alt="Relaxing spa treatment">
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-header">
+    <span class="section-eyebrow">What We Offer</span>
+    <h2 class="section-title">Our <em>Treatments</em></h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-icon">🌿</span>
+      <div class="service-name">Swedish Massage</div>
+      <div class="service-desc">The classic full-body experience. Long, gliding strokes ease tension, improve circulation, and leave you completely at ease. Ideal for relaxation and stress relief.</div>
+      <div class="service-price">
+        <span class="price-from">From</span>
+        <span class="price-currency">P</span>
+        <span class="price-amount">150</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🪨</span>
+      <div class="service-name">Hot Stone Massage</div>
+      <div class="service-desc">Smooth, heated basalt stones are used to deeply relax muscles and melt away stress. Perfect for chronic tension and those who love deeper warmth.</div>
+      <div class="service-price">
+        <span class="price-from">From</span>
+        <span class="price-currency">P</span>
+        <span class="price-amount">250</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">💆🏾</span>
+      <div class="service-name">Deep Tissue Massage</div>
+      <div class="service-desc">Targets the deeper layers of muscle and connective tissue. Great for chronic pain, muscle tightness, and recovery. Firm, focused pressure where you need it most.</div>
+      <div class="service-price">
+        <span class="price-from">From</span>
+        <span class="price-currency">P</span>
+        <span class="price-amount">200</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🌸</span>
+      <div class="service-name">Aromatherapy Massage</div>
+      <div class="service-desc">Essential oils are expertly blended and applied to soothe the mind and body simultaneously. Elevates mood, reduces anxiety, and promotes deep rest.</div>
+      <div class="service-price">
+        <span class="price-from">From</span>
+        <span class="price-currency">P</span>
+        <span class="price-amount">200</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🤰🏾</span>
+      <div class="service-name">Prenatal Massage</div>
+      <div class="service-desc">Specially designed for expectant mothers. Safe, gentle techniques relieve back pain, swollen feet, and the fatigue that comes with pregnancy.</div>
+      <div class="service-price">
+        <span class="price-from">From</span>
+        <span class="price-currency">P</span>
+        <span class="price-amount">200</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🥂</span>
+      <div class="service-name">Event & Group Packages</div>
+      <div class="service-desc">Bridal showers, birthdays, bachelorette parties, corporate wellness days — we set up at your venue and treat your whole group. Contact us for a custom quote.</div>
+      <div class="service-price">
+        <span class="price-from">Custom</span>
+        <span class="price-amount" style="font-size:1.3rem;margin-left:0.4rem">Quote</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="section-header">
+    <span class="section-eyebrow">Transparent Pricing</span>
+    <h2 class="section-title" style="color:var(--brown)">Simple <em>Rates</em></h2>
+  </div>
+
+  <div class="pricing-table">
+    <div class="pricing-category">
+      <span>Swedish Massage</span>
+      <span>BWP</span>
+    </div>
+    <div class="pricing-row">
+      <span class="pricing-name">Half Body (30 min)</span>
+      <span class="pricing-amount">P 150</span>
+    </div>
+    <div class="pricing-row">
+      <span class="pricing-name">Swedish Full Body (60 min)</span>
+      <span class="pricing-amount">P 350</span>
+    </div>
+    <div class="pricing-row">
+      <span class="pricing-name">Swedish Full Body (90 min)</span>
+      <span class="pricing-amount">P 450</span>
+    </div>
+
+    <div class="pricing-category">
+      <span>Speciality Treatments</span>
+      <span>BWP</span>
+    </div>
+    <div class="pricing-row">
+      <span class="pricing-name">Hot Stone Full Body (60 min)</span>
+      <span class="pricing-amount">P 350</span>
+    </div>
+    <div class="pricing-row">
+      <span class="pricing-name">Deep Tissue Full Body (60 min)</span>
+      <span class="pricing-amount">P 350</span>
+    </div>
+    <div class="pricing-row">
+      <span class="pricing-name">Aromatherapy Full Body (60 min)</span>
+      <span class="pricing-amount">P 350</span>
+    </div>
+    <div class="pricing-row">
+      <span class="pricing-name">Prenatal Massage (60 min)</span>
+      <span class="pricing-amount">P 350</span>
+    </div>
+
+    <div class="pricing-category">
+      <span>Couples & Groups</span>
+      <span>BWP</span>
+    </div>
+    <div class="pricing-row">
+      <span class="pricing-name">Couples Massage (60 min each)</span>
+      <span class="pricing-amount">P 650</span>
+    </div>
+    <div class="pricing-row">
+      <span class="pricing-name">Group / Event Package</span>
+      <span class="pricing-amount">Contact Us</span>
+    </div>
+  </div>
+  <p style="text-align:center;font-size:0.68rem;color:var(--text-light);margin-top:1.5rem;letter-spacing:0.1em;">Travel fees may apply depending on location. WhatsApp us to confirm availability.</p>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="section-header">
+    <span class="section-eyebrow">Simple Process</span>
+    <h2 class="section-title">How It <em>Works</em></h2>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-title">Choose Your Treatment</div>
+      <div class="step-desc">Browse our menu and pick the massage that suits your needs — from a quick half-body to a full 90-minute session.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-title">Book via WhatsApp</div>
+      <div class="step-desc">Message us your preferred date, time, and location. We confirm your appointment and send all the details.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-title">We Come To You</div>
+      <div class="step-desc">Our therapist arrives at your home, office, or venue with everything needed — table, oils, music, and ambience.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-title">Relax & Revive</div>
+      <div class="step-desc">Enjoy a professional, tailored session designed entirely around your comfort and wellbeing. No commute. No rush.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-info">
+    <h2>Ready to <em>relax?</em></h2>
+    <p>Reach out via WhatsApp to book your session or ask any questions. We serve clients across Gaborone and surrounding areas in Botswana.</p>
+    <div class="contact-details">
+      <div class="contact-item">
+        <span class="contact-icon">📍</span>
+        <div class="contact-text">
+          <strong>Service Area</strong>
+          Gaborone & Surrounding Areas, Botswana
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">🕐</span>
+        <div class="contact-text">
+          <strong>Availability</strong>
+          Monday – Sunday · By Appointment
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">📱</span>
+        <div class="contact-text">
+          <strong>WhatsApp / Call</strong>
+          +267 72 488 068
+        </div>
+      </div>
+    </div>
+    <a href="https://wa.me/26772488068?text=Hi%20Lapologa!%20I'd%20like%20to%20book%20a%20massage%20session." class="whatsapp-btn" target="_blank">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.999 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.992-1.402A9.944 9.944 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 11.999 2zm.001 18a7.96 7.96 0 0 1-4.063-1.111l-.292-.174-3.035.851.852-2.963-.19-.304A7.96 7.96 0 0 1 4 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8z"/></svg>
+      Chat on WhatsApp
+    </a>
+  </div>
+
+  <div class="booking-form">
+    <div class="form-title">Request a Booking</div>
+    <div class="form-sub">We'll confirm within a few hours</div>
+    <form onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Full name" required>
+        </div>
+        <div class="form-group">
+          <label>Phone / WhatsApp</label>
+          <input type="tel" placeholder="+267 ..." required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Service</label>
+        <select required>
+          <option value="" disabled selected>Select a treatment</option>
+          <option>Swedish Half Body — P150</option>
+          <option>Swedish Full Body 60min — P350</option>
+          <option>Swedish Full Body 90min — P450</option>
+          <option>Hot Stone Full Body — P350</option>
+          <option>Deep Tissue Full Body — P350</option>
+          <option>Aromatherapy Full Body — P350</option>
+          <option>Prenatal Massage — P350</option>
+          <option>Couples Massage — P650</option>
+          <option>Group / Event Package</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Preferred Date</label>
+          <input type="date" required>
+        </div>
+        <div class="form-group">
+          <label>Preferred Time</label>
+          <input type="time" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Location / Address</label>
+        <input type="text" placeholder="Your address in Botswana" required>
+      </div>
+      <div class="form-group">
+        <label>Notes (optional)</label>
+        <textarea placeholder="Any special requests, preferences, or medical notes…"></textarea>
+      </div>
+      <button type="submit" class="form-submit">Send Booking Request</button>
+      <div class="form-note">We'll confirm your appointment via WhatsApp or call.</div>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">LAPOLOGA BEAUTY SPA</div>
+  <div class="footer-tagline">Relax · Rejuvenate · Revive</div>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#how">How It Works</a>
+    <a href="#contact">Book Now</a>
+  </div>
+  <div class="footer-copy">
+    © 2026 Lapologa Beauty Spa · Botswana · Built by <span>CodeEl</span>
+  </div>
+</footer>
+
+<script>
+  // Nav shadow on scroll
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').style.boxShadow =
+      window.scrollY > 20 ? '0 4px 30px rgba(74,52,32,0.12)' : 'none';
+  });
+
+  // Booking form submit → redirect to WhatsApp
+  function handleSubmit(e) {
+    e.preventDefault();
+    const form = e.target;
+    const name = form.querySelector('input[placeholder="Full name"]').value;
+    const phone = form.querySelector('input[placeholder="+267 ..."]').value;
+    const service = form.querySelector('select').value;
+    const date = form.querySelectorAll('input[type="date"]')[0].value;
+    const time = form.querySelectorAll('input[type="time"]')[0].value;
+    const location = form.querySelector('input[placeholder="Your address in Botswana"]').value;
+    const notes = form.querySelector('textarea').value;
+
+    const msg = encodeURIComponent(
+      `Hi Lapologa! I'd like to book a session.\n\n` +
+      `*Name:* ${name}\n` +
+      `*Phone:* ${phone}\n` +
+      `*Service:* ${service}\n` +
+      `*Date:* ${date}\n` +
+      `*Time:* ${time}\n` +
+      `*Location:* ${location}\n` +
+      (notes ? `*Notes:* ${notes}` : '')
+    );
+
+    window.open(`https://wa.me/26772488068?text=${msg}`, '_blank');
+  }
+
+  // Scroll-reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.style.opacity = '1';
+        el.target.style.transform = 'translateY(0)';
+        observer.unobserve(el.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.service-card, .stat, .step, .pricing-row').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
